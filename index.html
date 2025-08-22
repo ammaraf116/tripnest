@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trip Nest </title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #000000;  
+      --secondary: #f8f9fa; 
+      --accent: #d4af37;    
+    }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: var(--primary);
+      color: var(--secondary);
+    }
+
+    .navbar {
+  padding: 10px 0;
+}
+
+.navbar-brand {
+  color: #f8f9fa !important;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.nav-link {
+  color: #f8f9fa !important;
+  margin: 0 8px;
+  transition: 0.3s;
+}
+
+.nav-link:hover {
+  color: #ffc107 !important; 
+}
+
+
+    
+    .hero {
+      background: url('images/ocean.jpg') no-repeat center center/cover;
+      height: 100vh;
+      color: var(--secondary);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      top:0; left:0; right:0; bottom:0;
+      background: rgba(0,0,0,0.6);
+    }
+    .hero .content {
+      position: relative;
+      z-index: 1;
+    }
+    .hero h1 {
+      font-size: 3.5rem;
+      font-weight: bold;
+      color: var(--accent);
+    } 
+    @media (max-width: 768px) {
+  .hero h1 {
+    font-size: 2rem;
+  }
+}
+
+    .hero .btn {
+      background-color: var(--accent);
+      border: none;
+      color: #000;
+      font-weight: bold;
+    }
+
+    
+    h2 {
+      color: var(--accent);
+      margin-bottom: 20px;
+      font-weight: bold;
+    }
+   #packages h2 {
+  font-weight: bold;
+  color: #ffc107; 
+}
+
+#packages .card {
+  transition: transform 0.3s ease;
+}
+
+#packages .card:hover {
+  transform: translateY(-10px);
+}
+
+
+#packages .btn-warning {
+  font-weight: bold;
+  border-radius: 30px;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+#packages .btn-warning:hover {
+  background: #e0a800;
+  transform: scale(1.05);
+}
+
+
+
+
+    
+    .card {
+      height: 450px; 
+      background-color: #111;
+      border: 1px solid var(--accent);
+      transition: transform 0.3s;
+      color: var(--secondary);
+    }
+    .card:hover {
+      transform: scale(1.05);
+    }
+    .btn-primary {
+      background-color: var(--accent);
+      border: none;
+      color: #000;
+      font-weight: bold;
+    }
+    .btn-primary:hover {
+      background-color: #b9972e;
+    }
+
+
+.gallery img {
+      width: 100%;
+      height: 250px;   
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--accent);
+      
+    }
+
+.contact-section {
+  background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+              url("images/eiffel-tower.jpg") no-repeat center center/cover;
+  color: white;
+  padding: 60px 0;
+  border: 1px solid var(--accent);
+}
+
+
+.contact-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 1); 
+  z-index: -1;
+  
+}
+   
+    footer a {
+  color: white;             
+  transition: color 0.3s;   
+}
+
+footer a:hover {
+  color: #f39c12 !important;  
+}
+
+
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+  <div class="container">
+  
+    <a class="navbar-brand fw-bold fs-4" href="#">
+      <span style="color:#ffc107;">T</span>rip
+  <span style="color:#ffc107;">N</span>est</a>
+
+    
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link active" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#packages">Packages</a></li>
+      
+        <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+
+      
+      <form class="d-flex ms-lg-3 mt-2 mt-lg-0" role="search">
+        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+        <button class="btn btn-warning" type="submit">Search</button>
+      </form>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="content">
+    <h1>Experience Luxury with TripNest</h1>
+    <p>Where Elegance Meets Adventure</p>
+    <a href="#services" class="btn btn-lg mt-3">Explore Now</a>
+  </div>
+</section>
+
+<section id="about" class="about-section py-5">
+  <div class="container">
+    <div class="row align-items-center">
+     
+      <div class="col-md-6 mb-4 mb-md-0">
+        <img src="images/ferris-wheel-7439636_1280.jpg" 
+             class="img-fluid rounded shadow" alt="About TripNest">
+      </div>
+
+     
+      <div class="col-md-6 text-white">
+        <h2 class="mb-3">About TripNest</h2>
+        <h5 class="mb-3">Your Journey, Our Passion</h5>
+        <p>
+          At TripNest, we believe travel is more than just visiting places — 
+          it’s about creating unforgettable memories. Whether you’re exploring 
+          exotic beaches, luxury resorts, or hidden adventures, we make every 
+          trip smooth and exciting.
+        </p>
+        <a href="#services" class="btn btn-warning mt-3">Explore More</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="packages" class="py-5 bg-dark text-white">
+  <div class="container text-center">
+    <h2 class="mb-4">Our Packages</h2>
+    <div class="row">
+      
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm bg-dark text-white  border-0">
+          <img src="images/dubai1.jpg" class="card-img-top" alt="Dubai Tour">
+          <div class="card-body">
+            <i class="fas fa-plane-departure fa-3x mb-3 text-warning"></i>
+            <h5 class="card-title">Dubai Tour</h5>
+            <div class="rating mb-2">⭐⭐⭐⭐☆ (4.7)</div>
+            <p class="card-text">5 Days & 4 Nights including luxury hotel stay and VIP transport.</p>
+            <p><strong>$1200 / Person</strong></p>
+            <a href="#" class="btn btn-warning w-100">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+      
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm bg-dark text-white  border-0">
+          <img src="images/mosque turkey.jpg" class="card-img-top" alt="Turkey Package">
+          <div class="card-body">
+            <i class="fas fa-city fa-3x mb-3 text-warning"></i>
+            <h5 class="card-title">Turkey Package</h5>
+            <div class="rating mb-2">⭐⭐⭐⭐☆ (4.7)</div>
+            <p class="card-text">7 Days in Istanbul & Cappadocia with guided tours and 5-star hotels.</p>
+            <p><strong>$1800 / Person</strong></p>
+            <a href="#" class="btn btn-warning w-100">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+      
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm bg-dark text-white  border-0">
+          <img src="images/maldives.jpg" class="card-img-top" alt="Maldives">
+          <div class="card-body">
+            <i class="fas fa-umbrella-beach fa-3x mb-3 text-warning"></i>
+            <h5 class="card-title">Maldives Tour</h5>
+            <div class="rating mb-2">⭐⭐⭐⭐☆ (4.7)</div>
+            <p class="card-text">4 days in a water villa with private beach dinner.</p>
+            <p><strong>$2500 / person</strong></p>
+            <a href="#" class="btn btn-warning w-100">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm bg-dark text-white border-0">
+          <img src="images/paris.jpg" class="card-img-top" alt="Paris Tour">
+          <div class="card-body">
+            <i class="fas fa-landmark fa-3x mb-3 text-warning"></i>
+            <h5 class="card-title">Paris Vacation</h5>
+            <div class="rating mb-2">⭐⭐⭐⭐⭐ (5.0)</div>
+            <p class="card-text">6 Days in Paris including Eiffel Tower visit, Seine River Cruise.</p>
+            <p><strong>$2200 / Person</strong></p>
+            <a href="#" class="btn btn-warning w-100">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+      
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm bg-dark text-white border-0">
+          <img src="images/thai.jpg" class="card-img-top" alt="Thailand">
+          <div class="card-body">
+            <i class="fas fa-fish fa-3x mb-3 text-warning"></i>
+            <h5 class="card-title">Thailand Adventure</h5>
+            <div class="rating mb-2">⭐⭐⭐⭐☆ (4.6)</div>
+            <p class="card-text">7 Days in Bangkok, Pattaya & Phuket with water sports & nightlife.</p>
+            <p><strong>$1500 / Person</strong></p>
+            <a href="#" class="btn btn-warning w-100">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+      
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm bg-dark text-white border-0">
+          <img src="images/templ.jpg" class="card-img-top" alt="Umrah Package">
+          <div class="card-body">
+            <i class="fas fa-water fa-3x mb-3 text-warning"></i>
+            <h5 class="card-title">Bali Tour</h5>
+            <div class="rating mb-2">⭐⭐⭐⭐⭐ (5.0)</div>
+            <p class="card-text">6 Days in Bali with beach resorts, island hopping & cultural tours.</p>
+            <p><strong>$1300 / Person</strong></p>
+            <a href="#" class="btn btn-warning w-100">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+      
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm bg-dark text-white border-0">
+          <img src="images/grand-central-terminal.jpg" class="card-img-top" alt="USA Tour">
+          <div class="card-body">
+            <i class="fas fa-flag-usa fa-3x mb-3 text-warning"></i>
+            <h5 class="card-title">USA Tour</h5>
+            <div class="rating mb-2">⭐⭐⭐⭐☆ (4.8)</div>
+            <p class="card-text">10 Days across New York, Washington & Los Angeles.</p>
+            <p><strong>$3000 / Person</strong></p>
+            <a href="#" class="btn btn-warning w-100">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+      
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm bg-dark text-white border-0">
+          <img src="images/tower-bridge.jpg" class="card-img-top" alt="UK Tour">
+          <div class="card-body">
+            <i class="fas fa-bus fa-3x mb-3 text-warning"></i>
+            <h5 class="card-title">UK Package</h5>
+            <div class="rating mb-2">⭐⭐⭐⭐☆ (4.5)</div>
+            <p class="card-text">8 Days in London, Manchester & Edinburgh with guided city tours.</p>
+            <p><strong>$2600 / Person</strong></p>
+            <a href="#" class="btn btn-warning w-100">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+      
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm bg-dark text-white border-0">
+          <img src="images/evening china.jpg" class="card-img-top" alt="China Tour">
+          <div class="card-body">
+            <i class="fas fa-dragon fa-3x mb-3 text-warning"></i>
+            <h5 class="card-title">China Tour</h5>
+            <div class="rating mb-2">⭐⭐⭐⭐☆ (4.6)</div>
+            <p class="card-text">7 Days including Beijing, Shanghai and the Great Wall of China.</p>
+            <p><strong>$1700 / Person</strong></p>
+            <a href="#" class="btn btn-warning w-100">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="services" class="py-5 bg-dark">
+  <div class="container text-center">
+    <h2>Our Services</h2>
+    <div class="row">
+      <div class="col-md-4 mb-4">
+        <div class="card shadow-sm">
+          <img src="images/cruise-4176906_1280.jpg" class="card-img-top" alt="Luxury Tours">
+          <div class="card-body">
+            <h5 class="card-title">Cruise Trips</h5>
+            <div class="rating">⭐⭐⭐⭐☆ (4.7)</div>
+            <p class="card-text">Luxury cruise packages for honeymoon & family.</p>
+            <a href="#" class="btn btn-primary">Book Now</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="card shadow-sm">
+          <img src="images/five star hotel.jpg" class="card-img-top" alt="Hotels">
+          <div class="card-body">
+            <h5 class="card-title">5-Star Hotels</h5>
+            <div class="rating">⭐⭐⭐⭐☆ (4.7)</div>
+            <p class="card-text">Stay in the finest hotels and resorts worldwide.</p>
+            <a href="#" class="btn btn-primary">Book Now</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="card shadow-sm">
+          <img src="images/van t.jpg" class="card-img-top" alt="Transport">
+          <div class="card-body">
+            <h5 class="card-title">VIP Transport</h5>
+            <div class="rating">⭐⭐⭐⭐☆ (4.7)</div>
+            <p class="card-text">Luxury cars, limousines, and private transfers.</p>
+            <a href="#" class="btn btn-primary">Book Now</a>
+          </div>
+        </div>
+      </div>
+    </div>
+<div class="row">
+      <div class="col-md-4 mb-4">
+        <div class="card shadow-sm">
+          <img src="images/photography.jpg" class="card-img-top" alt="Tour Guides">
+          <div class="card-body">
+            <h5 class="card-title">Photography & Videography Packages</h5>
+            <div class="rating">⭐⭐⭐⭐⭐ (4.9)</div>
+            <p class="card-text">Professional photographers for capturing memories during trips.</p>
+            <a href="#" class="btn btn-primary">Book Now</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="card shadow-sm">
+          <img src="images/adventure.jpg" class="card-img-top" alt="Adventure">
+          <div class="card-body">
+            <h5 class="card-title">Adventure Trips</h5>
+            <div class="rating">⭐⭐⭐⭐ (4.6)</div>
+            <p class="card-text">Thrilling adventures like hiking, diving & more.</p>
+            <a href="#" class="btn btn-primary">Book Now</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="card shadow-sm">
+          <img src="images/bonfire.jpg" class="card-img-top" alt="Catering">
+          <div class="card-body">
+            <h5 class="card-title">Luxury Catering</h5>
+            <div class="rating">⭐⭐⭐⭐ (4.8)</div>
+            <p class="card-text">Fine dining and custom catering during tours.</p>
+            <a href="#" class="btn btn-primary">Book Now</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  
+</section>
+
+  <section id="gallery" class="py-5 text-center">
+    <div class="container">
+      <h2 class="mb-4 text-warning fw-bold">Gallery</h2>
+      <div class="row gallery">
+<div class="row mt-4">
+  <div class="col-6 col-md-3 mb-3"> 
+    <img src="images/waterfall.webp" class="img-fluid gallery-img">
+  </div>
+  <div class="col-6 col-md-3 mb-3">
+    <img src="images/sunrise.jpeg" class="img-fluid gallery-img">
+  </div>
+  <div class="col-6 col-md-3 mb-3">
+    <img src="images/mount.jpg" class="img-fluid gallery-img">
+  </div>
+  <div class="col-6 col-md-3 mb-3">
+    <img src="images/desetination 1.webp" class="img-fluid gallery-img">
+  </div>
+</div>
+
+
+<div class="row mt-4">
+  <div class="col-6 col-md-3 mb-3">
+    <img src="images/hiking.jpg" class="img-fluid gallery-img">
+  </div>
+  <div class="col-6 col-md-3 mb-3">
+    <img src="images/Paraglider-Albania.webp" class="img-fluid gallery-img">
+  </div>
+  <div class="col-6 col-md-3 mb-3">
+    <img src="images/boating2.jpg" class="img-fluid gallery-img">
+  </div>
+  <div class="col-6 col-md-3 mb-3">
+    <img src="images/skydiving.jpg" class="img-fluid gallery-img">
+  </div>
+</div>
+
+<div class="row mt-4">
+  <div class="col-6 col-md-3 mb-3">
+    <img src="images/beach.webp" class="img-fluid gallery-img">
+  </div>
+  <div class="col-6 col-md-3 mb-3">
+    <img src="images/beaches.jpg" class="img-fluid gallery-img">
+  </div>
+  <div class="col-6 col-md-3 mb-3">
+    <img src="images/pyramids.jpg" class="img-fluid gallery-img">
+  </div>
+  <div class="col-6 col-md-3 mb-3">
+    <img src="images/aust.jpg" class="img-fluid gallery-img">
+  </div>
+</div>
+
+</section>
+
+<section id="contact" class="py-5 text-center text-white contact-section">
+  <div class="container">
+    <h2 class="mb-4">Contact Us</h2>
+    <p class="mb-5">Have questions or want to plan your trip? Fill the form below and we’ll get back to you.</p>
+    
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+        <form class="text-start bg-secondary p-4 rounded shadow">
+          <div class="mb-3">
+            <label for="name" class="form-label">Your Name</label>
+            <input type="text" class="form-control" id="name" placeholder="Enter your full name" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="email" class="form-label">Your Email</label>
+            <input type="email" class="form-control" id="email" placeholder="Enter your email" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="subject" class="form-label">Subject</label>
+            <input type="text" class="form-control" id="subject" placeholder="Trip Inquiry, Booking, etc." required>
+          </div>
+
+          <div class="mb-3">
+            <label for="message" class="form-label">Your Message</label>
+            <textarea class="form-control" id="message" rows="4" placeholder="Write your message here..." required></textarea>
+          </div>
+
+          <div class="text-center">
+            <button type="submit" class="btn btn-warning px-5">Send Message</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="bg-dark text-warning text-center py-4">
+  <div class="container">
+    <h5 class="mb-3">Follow Us</h5>
+    <div class="d-flex justify-content-center gap-3">
+      <a href="https://facebook.com" target="_blank" class="text-white fs-4">
+        <i class="fab fa-facebook"></i>
+      </a>
+      <a href="https://instagram.com" target="_blank" class="text-white fs-4">
+        <i class="fab fa-instagram"></i>
+      </a>
+      <a href="https://twitter.com" target="_blank" class="text-white fs-4">
+        <i class="fab fa-twitter"></i>
+      </a>
+      <a href="https://linkedin.com" target="_blank" class="text-white fs-4">
+        <i class="fab fa-linkedin"></i>
+      </a>
+      <a href="https://youtube.com" target="_blank" class="text-white fs-4">
+        <i class="fab fa-youtube"></i>
+      </a>
+    </div>
+    <p class="mt-3 mb-0">&copy; 2025 TripNest. All Rights Reserved.</p>
+
+  </div>
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
